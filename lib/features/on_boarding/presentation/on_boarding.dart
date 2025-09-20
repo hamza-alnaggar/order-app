@@ -30,7 +30,7 @@ class _OnBoardingState extends State<OnBoarding> {
           counterText: '1/3',
           pageColor: primaryColor,
         ),
-      ),
+      ), 
       OnBoardingPage(
         model: OnBoardingModel(
           image: 'assets/images/on_boarding_images/image2.svg',

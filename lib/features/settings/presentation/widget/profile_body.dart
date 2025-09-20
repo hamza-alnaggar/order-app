@@ -7,7 +7,6 @@ import 'package:order_app/core/helper/extention.dart';
 import 'package:order_app/core/localization/cubit/local_cubit.dart';
 import 'package:order_app/core/models/sub_models/user_model.dart';
 import 'package:order_app/core/routing/routes.dart';
-import 'package:order_app/features/login/presentation/screens/login_screen.dart';
 import 'package:order_app/features/settings/presentation/cubit/profile_cubit.dart';
 import 'package:order_app/features/settings/presentation/screens/edit_screen.dart';
 import 'package:order_app/features/settings/presentation/widget/profile_image.dart';

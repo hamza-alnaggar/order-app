@@ -1,8 +1,6 @@
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:order_app/core/di/dependency_injection.dart';
 import 'package:order_app/core/models/sub_models/user_model.dart';
 import 'package:order_app/features/settings/data/models/update_profile_body_model.dart';

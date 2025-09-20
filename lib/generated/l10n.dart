@@ -18,17 +18,20 @@ class S {
   static S? _current;
 
   static S get current {
-    assert(_current != null,
-        'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.');
+    assert(
+      _current != null,
+      'No instance of S was loaded. Try to initialize the S delegate before accessing S.current.',
+    );
     return _current!;
   }
 
   static const AppLocalizationDelegate delegate = AppLocalizationDelegate();
 
   static Future<S> load(Locale locale) {
-    final name = (locale.countryCode?.isEmpty ?? false)
-        ? locale.languageCode
-        : locale.toString();
+    final name =
+        (locale.countryCode?.isEmpty ?? false)
+            ? locale.languageCode
+            : locale.toString();
     final localeName = Intl.canonicalizedLocale(name);
     return initializeMessages(localeName).then((_) {
       Intl.defaultLocale = localeName;
@@ -41,8 +44,10 @@ class S {
 
   static S of(BuildContext context) {
     final instance = S.maybeOf(context);
-    assert(instance != null,
-        'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?');
+    assert(
+      instance != null,
+      'No instance of S present in the widget tree. Did you add S.delegate in localizationsDelegates?',
+    );
     return instance!;
   }
 
@@ -122,12 +127,7 @@ class S {
 
   /// `Phone :`
   String get phone {
-    return Intl.message(
-      'Phone :',
-      name: 'phone',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Phone :', name: 'phone', desc: '', args: []);
   }
 
   /// `PhoneConfiramtion`
@@ -172,12 +172,7 @@ class S {
 
   /// `LOGIN`
   String get login {
-    return Intl.message(
-      'LOGIN',
-      name: 'login',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('LOGIN', name: 'login', desc: '', args: []);
   }
 
   /// `Don't have an account?`
@@ -222,22 +217,12 @@ class S {
 
   /// ``
   String get title_register_screen {
-    return Intl.message(
-      '',
-      name: 'title_register_screen',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('', name: 'title_register_screen', desc: '', args: []);
   }
 
   /// `Name :`
   String get name {
-    return Intl.message(
-      'Name :',
-      name: 'name',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Name :', name: 'name', desc: '', args: []);
   }
 
   /// `name must me between 3 and 20 char`
@@ -252,12 +237,7 @@ class S {
 
   /// `Location :`
   String get loacation {
-    return Intl.message(
-      'Location :',
-      name: 'loacation',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Location :', name: 'loacation', desc: '', args: []);
   }
 
   /// `Field must be between 3 and 200 characters`
@@ -282,12 +262,7 @@ class S {
 
   /// `REGISTER`
   String get regisger {
-    return Intl.message(
-      'REGISTER',
-      name: 'regisger',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('REGISTER', name: 'regisger', desc: '', args: []);
   }
 
   /// `Already have an account?`
@@ -302,12 +277,7 @@ class S {
 
   /// `Login here`
   String get login_here {
-    return Intl.message(
-      'Login here',
-      name: 'login_here',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Login here', name: 'login_here', desc: '', args: []);
   }
 
   /// `Search resturant...`
@@ -342,12 +312,7 @@ class S {
 
   /// `App Name`
   String get app_name {
-    return Intl.message(
-      'App Name',
-      name: 'app_name',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('App Name', name: 'app_name', desc: '', args: []);
   }
 
   /// `Products Screen`
@@ -372,62 +337,32 @@ class S {
 
   /// `Details`
   String get details {
-    return Intl.message(
-      'Details',
-      name: 'details',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Details', name: 'details', desc: '', args: []);
   }
 
   /// `15 min`
   String get time {
-    return Intl.message(
-      '15 min',
-      name: 'time',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('15 min', name: 'time', desc: '', args: []);
   }
 
   /// `4.5 Rating`
   String get rating {
-    return Intl.message(
-      '4.5 Rating',
-      name: 'rating',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('4.5 Rating', name: 'rating', desc: '', args: []);
   }
 
   /// `Show Cart`
   String get show_cart {
-    return Intl.message(
-      'Show Cart',
-      name: 'show_cart',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Show Cart', name: 'show_cart', desc: '', args: []);
   }
 
   /// `Chckout`
   String get check_out {
-    return Intl.message(
-      'Chckout',
-      name: 'check_out',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Chckout', name: 'check_out', desc: '', args: []);
   }
 
   /// `Price`
   String get price {
-    return Intl.message(
-      'Price',
-      name: 'price',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Price', name: 'price', desc: '', args: []);
   }
 
   /// `delivery Cost:`
@@ -452,32 +387,17 @@ class S {
 
   /// `Address`
   String get address {
-    return Intl.message(
-      'Address',
-      name: 'address',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Address', name: 'address', desc: '', args: []);
   }
 
   /// `Order`
   String get order {
-    return Intl.message(
-      'Order',
-      name: 'order',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Order', name: 'order', desc: '', args: []);
   }
 
   /// `Update`
   String get update {
-    return Intl.message(
-      'Update',
-      name: 'update',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Update', name: 'update', desc: '', args: []);
   }
 
   /// `No address selected`
@@ -492,12 +412,7 @@ class S {
 
   /// `change`
   String get change {
-    return Intl.message(
-      'change',
-      name: 'change',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('change', name: 'change', desc: '', args: []);
   }
 
   /// `Edit Address`
@@ -532,32 +447,17 @@ class S {
 
   /// `town`
   String get town_name {
-    return Intl.message(
-      'town',
-      name: 'town_name',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('town', name: 'town_name', desc: '', args: []);
   }
 
   /// `Midan Town`
   String get town_hint {
-    return Intl.message(
-      'Midan Town',
-      name: 'town_hint',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Midan Town', name: 'town_hint', desc: '', args: []);
   }
 
   /// `Street`
   String get street {
-    return Intl.message(
-      'Street',
-      name: 'street',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Street', name: 'street', desc: '', args: []);
   }
 
   /// `Address Details`
@@ -580,10 +480,10 @@ class S {
     );
   }
 
-  /// `Waiting for response`
+  /// `Waiting`
   String get waiting_for_response {
     return Intl.message(
-      'Waiting for response',
+      'Waiting',
       name: 'waiting_for_response',
       desc: '',
       args: [],
@@ -592,28 +492,18 @@ class S {
 
   /// `In Way`
   String get in_way {
-    return Intl.message(
-      'In Way',
-      name: 'in_way',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('In Way', name: 'in_way', desc: '', args: []);
   }
 
   /// `Delivered`
   String get delivered {
-    return Intl.message(
-      'Delivered',
-      name: 'delivered',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Delivered', name: 'delivered', desc: '', args: []);
   }
 
-  /// `Period of editing`
+  /// `preparing`
   String get period_of_editing {
     return Intl.message(
-      'Period of editing',
+      'preparing',
       name: 'period_of_editing',
       desc: '',
       args: [],
@@ -642,42 +532,22 @@ class S {
 
   /// `Quantity`
   String get quantity {
-    return Intl.message(
-      'Quantity',
-      name: 'quantity',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Quantity', name: 'quantity', desc: '', args: []);
   }
 
   /// `Total Price`
   String get total_price {
-    return Intl.message(
-      'Total Price',
-      name: 'total_price',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Total Price', name: 'total_price', desc: '', args: []);
   }
 
   /// `My Orders`
   String get my_orders {
-    return Intl.message(
-      'My Orders',
-      name: 'my_orders',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('My Orders', name: 'my_orders', desc: '', args: []);
   }
 
   /// `profile`
   String get profile {
-    return Intl.message(
-      'profile',
-      name: 'profile',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('profile', name: 'profile', desc: '', args: []);
   }
 
   /// `Edit Profile`
@@ -692,12 +562,7 @@ class S {
 
   /// `Language`
   String get language {
-    return Intl.message(
-      'Language',
-      name: 'language',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Language', name: 'language', desc: '', args: []);
   }
 
   /// `Select Language`
@@ -712,12 +577,7 @@ class S {
 
   /// `cancel`
   String get cancel {
-    return Intl.message(
-      'cancel',
-      name: 'cancel',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('cancel', name: 'cancel', desc: '', args: []);
   }
 
   /// `No changes to update`
@@ -732,49 +592,34 @@ class S {
 
   /// `LogOut`
   String get log_out {
-    return Intl.message(
-      'LogOut',
-      name: 'log_out',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('LogOut', name: 'log_out', desc: '', args: []);
   }
 
   /// `Home`
   String get home {
-    return Intl.message(
-      'Home',
-      name: 'home',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Home', name: 'home', desc: '', args: []);
   }
 
   /// `Likes`
   String get likes {
-    return Intl.message(
-      'Likes',
-      name: 'likes',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Likes', name: 'likes', desc: '', args: []);
   }
 
   /// `Cart`
   String get cart {
-    return Intl.message(
-      'Cart',
-      name: 'cart',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Cart', name: 'cart', desc: '', args: []);
   }
 
   /// `Settings`
   String get settings {
+    return Intl.message('Settings', name: 'settings', desc: '', args: []);
+  }
+
+  /// `Available Qauntity`
+  String get available_quantity {
     return Intl.message(
-      'Settings',
-      name: 'settings',
+      'Available Qauntity',
+      name: 'available_quantity',
       desc: '',
       args: [],
     );

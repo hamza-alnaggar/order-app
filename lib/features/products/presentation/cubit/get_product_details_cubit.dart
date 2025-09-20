@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:order_app/core/di/dependency_injection.dart';
 import 'package:order_app/features/favorite/presentation/cubit/favorite_products_cubit.dart';

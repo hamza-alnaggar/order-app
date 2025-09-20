@@ -1,5 +1,4 @@
-import 'dart:convert';
-//import 'dart:html' as html;
+// import 'dart:html' as html;
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -23,13 +22,10 @@ import 'package:order_app/features/admin/data/repositories/update_product_reposi
 import 'package:order_app/features/shops/presentation/cubit/markets_cubit.dart';
 part 'admin_state.dart';
 
-
 class AdminCubit extends Cubit<AdminState> {
-
-  MarketsCubit marketsCubit ;
+  MarketsCubit marketsCubit;
   AdminCubit(this.marketsCubit) : super(ToUserInitial());
 
-  
   TextEditingController locationController = TextEditingController();
   TextEditingController nameController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
@@ -42,7 +38,7 @@ class AdminCubit extends Cubit<AdminState> {
   final formMarketKey = GlobalKey<FormState>();
   final formKeyProductKey = GlobalKey<FormState>();
 
-@override
+  @override
   Future<void> close() {
     // Dispose of controllers when the Cubit is closed
     locationController.dispose();
@@ -53,38 +49,36 @@ class AdminCubit extends Cubit<AdminState> {
     return super.close();
   }
 
-
   startWebFilePicker() async {
-  //   html.FileUploadInputElement uploadInput = html.FileUploadInputElement();
-  //   uploadInput.multiple = true;
-  //   uploadInput.draggable = true;
-  //   uploadInput.click();
+    // html.FileUploadInputElement uploadInput = html.FileUploadInputElement();
+    // uploadInput.multiple = true;
+    // uploadInput.draggable = true;
+    // uploadInput.click();
 
-  //   uploadInput.onChange.listen((event) {
-  //     final files = uploadInput.files;
-  //     final file = files![0];
-  //     final reader = html.FileReader();
+    // uploadInput.onChange.listen((event) {
+    //   final files = uploadInput.files;
+    //   final file = files![0];
+    //   final reader = html.FileReader();
 
-  //     reader.onLoadEnd.listen((event) {
-        
-  //         bytesData =
-  //           const  Base64Decoder().convert(reader.result.toString().split(",").last);
-  //         selectedFile = bytesData;
-  //         emit(UploadImageSuccessfully());
-      
-  //     });
-  //     reader.readAsDataUrl(file);
-  //   });
-   }
+    //   reader.onLoadEnd.listen((event) {
 
-  
+    //       bytesData =
+    //         const  Base64Decoder().convert(reader.result.toString().split(",").last);
+    //       selectedFile = bytesData;
+    //       emit(UploadImageSuccessfully());
+
+    //   });
+    //   reader.readAsDataUrl(file);
+    // });
+  }
 
   eitherFailureOrToUser(int adminId) async {
     emit(ToUserLoading());
     final result = await sl<ToUserRepository>().toUser(adminId);
 
     result.fold((failure) {
-      emit(ToUserFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage ));
+      emit(ToUserFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
     }, (message) {
       emit(ToUserSuccessfully());
     });
@@ -95,60 +89,66 @@ class AdminCubit extends Cubit<AdminState> {
     final result = await sl<ToAdminRepository>().toAdmin(userId);
 
     result.fold((failure) {
-      emit(ToAdminFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
+      emit(ToAdminFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
     }, (message) {
       emit(ToAdminSuccessfully());
     });
   }
 
   eitherFailureOrCreateMarket() async {
-  emit(CreateMarketLoading());
+    emit(CreateMarketLoading());
 
-  final result = await sl<CreateMarketRepository>().createMarket(
-    createMarketBodyModel: MarketBodyModel(
-      name: nameController.text,
-      location: locationController.text,
-      descrption: descriptionController.text,
-      image:selectedFile == null ?null : MultipartFile.fromBytes(
-        selectedFile!,
-        filename: 'market_image.jpg', 
-        contentType: MediaType('image', 'json'), 
-      ), 
-    ),
-  );
+    final result = await sl<CreateMarketRepository>().createMarket(
+      createMarketBodyModel: MarketBodyModel(
+        name: nameController.text,
+        location: locationController.text,
+        descrption: descriptionController.text,
+        image: selectedFile == null
+            ? null
+            : MultipartFile.fromBytes(
+                selectedFile!,
+                filename: 'market_image.jpg',
+                contentType: MediaType('image', 'json'),
+              ),
+      ),
+    );
 
-  result.fold(
-    (failure) {
-      emit(CreateMarketFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
-    },
-    (response) {
-      print("create successfully");
-      emit(CreateMarketSuccessfully());
-      marketsCubit.eitherFailureOrMarktes();
-    },
-  );
-}
+    result.fold(
+      (failure) {
+        emit(CreateMarketFailure(
+            errMessage: failure.errMessage,
+            arErrMessage: failure.arErrMessage));
+      },
+      (response) {
+        print("create successfully");
+        emit(CreateMarketSuccessfully());
+        marketsCubit.eitherFailureOrMarktes();
+      },
+    );
+  }
 
-
-
-  eitherFailureOrUpdateMarket(
-       int marketId) async {
+  eitherFailureOrUpdateMarket(int marketId) async {
     emit(UpdateMarketLoading());
-    final result = await sl<UpdateMarketRepository>()
-        .updateMarket(marketBodyModel: MarketBodyModel(
+    final result = await sl<UpdateMarketRepository>().updateMarket(
+        marketBodyModel: MarketBodyModel(
           name: nameController.text,
           location: locationController.text,
           descrption: descriptionController.text,
           method: 'put',
-          image:selectedFile == null ? null: MultipartFile.fromBytes(
-        selectedFile!,
-        filename: 'market_image.jpg', 
-        contentType: MediaType('image', 'json'), 
-      ), 
-            ), marketId: marketId);
+          image: selectedFile == null
+              ? null
+              : MultipartFile.fromBytes(
+                  selectedFile!,
+                  filename: 'market_image.jpg',
+                  contentType: MediaType('image', 'json'),
+                ),
+        ),
+        marketId: marketId);
 
     result.fold((failure) {
-      emit(UpdateMarketFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
+      emit(UpdateMarketFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
     }, (response) {
       emit(UpdateMarketSuccessfully());
       marketsCubit.eitherFailureOrMarktes();
@@ -162,8 +162,9 @@ class AdminCubit extends Cubit<AdminState> {
         await sl<DeleteMarketRepository>().deleteMarket(marketId: marketId);
 
     result.fold((failure) {
-      emit(DeleteMarketFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
-    }, (message) async{
+      emit(DeleteMarketFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
+    }, (message) async {
       emit(DeleteMarketSuccessfully());
       marketsCubit.eitherFailureOrMarktes();
     });
@@ -172,34 +173,36 @@ class AdminCubit extends Cubit<AdminState> {
   eitherFailureOrAdminNotification() async {
     emit(AdminNotificationLoading());
 
-    final result =
-        await sl<AdminNotificationRepository>().adminNotification();
+    final result = await sl<AdminNotificationRepository>().adminNotification();
 
     result.fold((failure) {
-      emit(AdminNotificationFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
+      emit(AdminNotificationFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
     }, (model) {
       emit(AdminNotificationSuccessfully(model));
     });
   }
 
-  eitherFailureOrCreateProduct(
-      int marketId) async {
+  eitherFailureOrCreateProduct(int marketId) async {
     emit(CreateProductLoading());
-    final result = await sl<CreateProductRepository>()
-        .createProduct(productBodyModel: ProductBodyModel(
-          name: nameController.text,
-          availableQuantity:int.parse(availableQuantityController.text),
-          description: descriptionController.text,
-          pirce: int.parse(availableQuantityController.text),
-          image:selectedFile == null?null: MultipartFile.fromBytes(
-        selectedFile!,
-        filename: 'product.jpg', 
-        contentType: MediaType('image', 'json'), 
-      )
-          ), marketId: marketId);
+    final result = await sl<CreateProductRepository>().createProduct(
+        productBodyModel: ProductBodyModel(
+            name: nameController.text,
+            availableQuantity: int.parse(availableQuantityController.text),
+            description: descriptionController.text,
+            pirce: int.parse(availableQuantityController.text),
+            image: selectedFile == null
+                ? null
+                : MultipartFile.fromBytes(
+                    selectedFile!,
+                    filename: 'product.jpg',
+                    contentType: MediaType('image', 'json'),
+                  )),
+        marketId: marketId);
 
     result.fold((failure) {
-      emit(CreateProductFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
+      emit(CreateProductFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
     }, (message) {
       emit(CreateProductSuccessfully());
     });
@@ -209,21 +212,24 @@ class AdminCubit extends Cubit<AdminState> {
     emit(UpdateMarketLoading());
     final result = await sl<UpdateProductRepository>().updateProduct(
         productId: productId,
-         productBodyModel: UpdateProductBodyModel(
+        productBodyModel: UpdateProductBodyModel(
           method: 'put',
           name: nameController.text,
-          availableQuantity:int.parse(availableQuantityController.text),
+          availableQuantity: int.parse(availableQuantityController.text),
           description: descriptionController.text,
-          image:selectedFile == null? null : MultipartFile.fromBytes(
-        selectedFile!,
-        filename: 'product_image.jpg', 
-        contentType: MediaType('image', 'json'), 
-      ), 
+          image: selectedFile == null
+              ? null
+              : MultipartFile.fromBytes(
+                  selectedFile!,
+                  filename: 'product_image.jpg',
+                  contentType: MediaType('image', 'json'),
+                ),
           pirce: int.parse(availableQuantityController.text),
-          ));
+        ));
 
     result.fold((failure) {
-      emit(UpdateProductFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
+      emit(UpdateProductFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
     }, (message) {
       emit(UpdateProductSuccessfully());
     });
@@ -235,7 +241,8 @@ class AdminCubit extends Cubit<AdminState> {
         await sl<DeleteProductRepository>().deleteProduct(productId: productId);
 
     result.fold((failure) {
-      emit(DeleteProductFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
+      emit(DeleteProductFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
     }, (message) {
       emit(DeleteProductSuccessfully());
     });
@@ -245,7 +252,8 @@ class AdminCubit extends Cubit<AdminState> {
     final result = await sl<AdminResponseRepository>()
         .adminResponse(orderId: orderId, answer: answer);
     result.fold((failure) {
-      emit(AdminResponseFailure(errMessage: failure.errMessage,arErrMessage:failure.arErrMessage));
+      emit(AdminResponseFailure(
+          errMessage: failure.errMessage, arErrMessage: failure.arErrMessage));
     }, (message) {
       emit(AdminResponseSuccessfully());
       eitherFailureOrAdminNotification();

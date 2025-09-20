@@ -14,13 +14,12 @@ class _SideMenuState extends State<SideMenu> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Icon> sideMenuIcons = [
-      const Icon(Icons.home),
-      const Icon(Icons.search),
-      const Icon(Icons.star_border_outlined),
-      const Icon(Icons.chat),
+    final List<Map<Icon, String>> sideMenuIcons = [
+      {Icon(Icons.home): "Home"},
+      {Icon(Icons.settings): "Settings"},
+      {Icon(Icons.favorite): "Favorite"},
+      {Icon(Icons.shop): "Cart"},
     ];
-    
 
     return Scaffold(
       body: Container(
@@ -48,14 +47,16 @@ class _SideMenuState extends State<SideMenu> {
                 ),
                 ...sideMenuIcons.asMap().entries.map((entry) {
                   int index = entry.key;
-                  Icon icon = entry.value;
+                  Map<Icon, String> menuItem = entry.value;
+                  Icon icon = menuItem.keys.first;
+                  String title = menuItem.values.first;
                   return SideMenuTile(
-                    title: "home",
+                    title: title,
                     icon: icon,
-                    isActive: activeIndex == index, 
+                    isActive: activeIndex == index,
                     onTap: () {
                       setState(() {
-                        activeIndex = index; 
+                        activeIndex = index;
                       });
                     },
                   );
@@ -75,7 +76,6 @@ class SideMenuTile extends StatelessWidget {
     required this.isActive,
     required this.onTap,
     required this.title,
-
     super.key,
   });
 
@@ -99,7 +99,7 @@ class SideMenuTile extends StatelessWidget {
               curve: Curves.fastOutSlowIn,
               height: 56,
               left: 0,
-              width: isActive ? 288 : 0, 
+              width: isActive ? 288 : 0,
               child: Container(
                 decoration: const BoxDecoration(
                   color: primaryColor,
@@ -108,13 +108,13 @@ class SideMenuTile extends StatelessWidget {
               ),
             ),
             ListTile(
-              onTap: onTap, 
+              onTap: onTap,
               leading: SizedBox(
                 height: 32,
                 width: 34,
                 child: icon,
               ),
-              title:  Text(
+              title: Text(
                 title,
                 style: const TextStyle(color: Colors.white),
               ),
@@ -127,7 +127,8 @@ class SideMenuTile extends StatelessWidget {
 }
 
 class InfoCard extends StatelessWidget {
-  const InfoCard({super.key, 
+  const InfoCard({
+    super.key,
     required this.name,
     required this.profession,
   });

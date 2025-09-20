@@ -21,14 +21,13 @@ class SignupBlocListener extends StatelessWidget {
       listener: (context, state) {
         if (state is SignUpFailure) {
           final currentLocale = context.read<LocaleCubit>().state.locale;
-           setupErrorState(context,currentLocale.languageCode =='ar'?state.arErrMessage:state.errMessage);
+         setupErrorState(context,currentLocale.languageCode =='ar'?state.arErrMessage:state.errMessage);
         } else if (state is SignUpSuccessfully) {
           context.pop();
           signUpSuccessfully(context);
         } else if (state is SignUpLoading) {
           showDialog(
             context: context,
-           
             builder: (context) => const Center(
               child: CircularProgressIndicator(color: primaryColor),
             ),

@@ -27,14 +27,13 @@ Future<void> main() async {
       ),
     );
   }
-
+  //await SharedPrefHelper.clearAllData();
   await init();
   final isLoggedIn = await isUserLoggedIn();
-  
 
   runApp(MyApp(
     appRouter: AppRouter(),
-    initialRoute: isLoggedIn ? Routes.entryPoint : Routes.order,
+    initialRoute: isLoggedIn ? Routes.splashScreen : Routes.loginScreen,
   ));
 }
 
@@ -42,10 +41,11 @@ Future<bool> isUserLoggedIn() async {
   final accessToken = await SharedPrefHelper.getString("accessToken");
   final refreshToken = await SharedPrefHelper.getString("refreshToken");
 
-
   // Ensure all necessary tokens and expiry are available
-   if (accessToken != null && accessToken.isNotEmpty && 
-      refreshToken != null && refreshToken.isNotEmpty) {
+  if (accessToken != null &&
+      accessToken.isNotEmpty &&
+      refreshToken != null &&
+      refreshToken.isNotEmpty) {
     return true;
   }
   return false;
